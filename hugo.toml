@@ -1,3 +1,4 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = 'https://umee.sh/blog/'
+locale = 'ja-jp'
+title = 'umee.sh/blog'
+theme = 'hyde'
