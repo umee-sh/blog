@@ -1,0 +1,156 @@
+{{- $url := . -}}
+{{- $title := "" -}}
+{{- $ogImage := "" -}}
+{{- $favicon := "" -}}
+
+{{- with resources.GetRemote $url -}}
+	{{- $content := .Content -}}
+
+	{{/* OGP タイトル */}}
+	{{- $ogTitleTag := index (findRE `(?i)<meta[^>]+property=["']og:title["'][^>]+>` $content) 0 -}}
+	{{- if $ogTitleTag -}}
+		{{- $contentAttr := index (findRE `(?i)\bcontent=["'][^"']*["']` $ogTitleTag) 0 -}}
+		{{- if $contentAttr -}}
+			{{- $title = replaceRE `(?i)^content=["']|["']$` "" $contentAttr -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{/* <title> タグ（og:title がない場合のフォールバック）*/}}
+	{{- if not $title -}}
+		{{- $titleTag := index (findRE `(?i)<title[^>]*>.*?</title>` $content) 0 -}}
+		{{- if $titleTag -}}
+			{{- $title = replaceRE `(?i)</?title[^>]*>` "" $titleTag -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{/* OGP 画像 */}}
+	{{- $ogImageTag := index (findRE `(?i)<meta[^>]+property=["']og:image["'][^>]+>` $content) 0 -}}
+	{{- if $ogImageTag -}}
+		{{- $contentAttr := index (findRE `(?i)\bcontent=["'][^"']*["']` $ogImageTag) 0 -}}
+		{{- if $contentAttr -}}
+			{{- $ogImage = replaceRE `(?i)^content=["']|["']$` "" $contentAttr -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{/* Favicon */}}
+	{{- $faviconTag := index (findRE `(?i)<link[^>]+rel=["'](?:shortcut )?icon["'][^>]+>` $content) 0 -}}
+	{{- if $faviconTag -}}
+		{{- $hrefAttr := index (findRE `(?i)\bhref=["'][^"']*["']` $faviconTag) 0 -}}
+		{{- if $hrefAttr -}}
+			{{- $favicon = replaceRE `(?i)^href=["']|["']$` "" $hrefAttr -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{/* 相対 URL を絶対 URL に補完 */}}
+	{{- if and $favicon (strings.HasPrefix $favicon "/") -}}
+		{{- $origin := replaceRE `(https?://[^/]+).*` "$1" $url -}}
+		{{- $favicon = printf "%s%s" $origin $favicon -}}
+	{{- end -}}
+
+{{- end -}}
+
+<style>
+.linkcard {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1em 0;
+
+  & a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+  }
+
+  & .linkcard-body {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 12px;
+
+    @media (max-width: 480px) {
+      flex-direction: column-reverse;
+    }
+  }
+
+  & .linkcard-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  & .linkcard-favicon {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 4px;
+    margin-bottom: 0px;
+  }
+
+  & .linkcard-title {
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+  }
+
+  & .linkcard-url {
+    font-size: 0.8em;
+    color: #888;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+  }
+
+  & .linkcard-image {
+    width: 33%;
+    align-self: stretch;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-left: 1px solid #e0e0e0;
+
+    @media (max-width: 480px) {
+      width: 100%;
+      height: 120px;
+      border-left: none;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+  }
+}
+</style>
+
+<div class="linkcard">
+	<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+		<div class="linkcard-body">
+			<div class="linkcard-text">
+				{{- if $favicon -}}
+					<img class="linkcard-favicon" src="{{ $favicon | safeURL }}" alt="">
+				{{- end -}}
+				<div class="linkcard-title">{{ $title | htmlUnescape }}</div>
+				<div class="linkcard-url">{{ $url }}</div>
+			</div>
+			{{- if $ogImage -}}
+				<div class="linkcard-image">
+					<img src="{{ $ogImage | safeURL }}" alt="{{ $title | htmlUnescape }}">
+				</div>
+			{{- end -}}
+		</div>
+	</a>
+</div>
