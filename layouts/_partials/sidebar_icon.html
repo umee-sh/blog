@@ -1,0 +1,95 @@
+<input type="checkbox" id="spin-toggle" />
+<label for="spin-toggle">
+	<svg
+		class="icon"
+		viewBox="0 0 36 36"
+		fill="none"
+		role="img"
+		xmlns="http://www.w3.org/2000/svg"
+		width="128"
+		height="128"
+	>
+		<title>umeesh logo</title>
+		<mask
+			id="_S_2_"
+			maskUnits="userSpaceOnUse"
+			x="0"
+			y="0"
+			width="36"
+			height="36"
+		>
+			<rect width="36" height="36" fill="#FFFFFF"></rect>
+		</mask>
+		<g mask="url(#_S_2_)">
+			<rect width="36" height="36" fill="#F0AB3D"></rect>
+			<rect
+				class="face"
+				x="0"
+				y="0"
+				width="36"
+				height="36"
+				transform="translate(9 -5) rotate(59 18 18) scale(1.2)"
+				fill="#C20D90"
+				rx="6"
+			></rect>
+			<g transform="translate(4.5 -1) rotate(9 18 18)">
+				<path
+					d="M15 21c2 1 4 1 6 0"
+					stroke="#FFFFFF"
+					fill="none"
+					stroke-linecap="round"
+				></path>
+				<rect
+					x="10"
+					y="14"
+					width="1.5"
+					height="2"
+					rx="1"
+					stroke="none"
+					fill="#FFFFFF"
+				></rect>
+				<rect
+					x="24"
+					y="14"
+					width="1.5"
+					height="2"
+					rx="1"
+					stroke="none"
+					fill="#FFFFFF"
+				></rect>
+			</g>
+		</g>
+	</svg>
+</label>
+
+<style>
+  #spin-toggle {
+    display: none;
+  }
+
+  svg.icon {
+    border-radius: 22%;
+    overflow: hidden;
+    width: 128px;
+    height: 128px;
+    cursor: pointer;
+  }
+
+  svg.icon rect.face {
+    transform-origin: 18px 18px;
+    animation: spin-face 6s linear infinite paused;
+  }
+
+  #spin-toggle:checked ~ label svg rect.face {
+    animation-play-state: running;
+  }
+
+  @keyframes spin-face {
+    from {
+      transform: translate(7.77px, -0.06px) rotate(59deg) scale(1.2);
+    }
+    to {
+      transform: translate(7.77px, -0.06px) rotate(-301deg) scale(1.2);
+    }
+  }
+</style>
