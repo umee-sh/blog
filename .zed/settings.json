@@ -1,0 +1,33 @@
+{
+  "use_on_type_format": false,
+  // "format_on_save": "off",
+  "remove_trailing_whitespace_on_save": false,
+  "file_types": {
+    "Go HTML Template": ["**/*.gohtml", "**/*.html"]
+  },
+  // "lsp": {
+  //   "vscode-html-language-server": {
+  //     "settings": {
+  //       "html": {
+  //         "format": {
+  //           "enable": false
+  //         }
+  //       }
+  //     }
+  //   }
+  // },
+  "languages": {
+    "Go HTML Template": {
+      "prettier": {
+        "allowed": false
+      },
+      "language_servers": ["!prettier", "!vscode-html-language-server", "!biome", "..."],
+      "formatter": {
+        "external": {
+          "command": "gotmplfmt"
+        }
+      },
+      "format_on_save": "on"
+    }
+  }
+}
