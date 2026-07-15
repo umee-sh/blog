@@ -2,7 +2,7 @@
 "github:gohugoio/gotmplfmt" = "0.4.1"
 
 [tasks.dev]
-run = "hugo server -D"
+run = "hugo server -D --cleanDestinationDir"
 
 [tasks.fmt]
 run = "find layouts -name '*.html' -o -name '*.gohtml' | xargs gotmplfmt -w"
